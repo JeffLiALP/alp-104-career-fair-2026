@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALP · 2026 104 職涯博覽會 · 結案報告</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  :root{
+    --y:#FAF054;--k:#000;--w:#fff;
+    --g2:#222;--g3:#555;--g4:#888;--g5:#ddd;--g6:#f2f2f2;--g7:#f8f8f8;
+    --green:#1a7a4a;--red:#c0392b;--blue:#1a5fd4;
+  }
+  body{font-family:'Noto Sans TC','Outfit',sans-serif;background:#f5f5f5;color:var(--k);}
+  .topbar{background:var(--k);padding:14px 40px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;}
+  .logo{font-family:'Outfit',sans-serif;font-weight:900;font-size:20px;letter-spacing:5px;color:var(--w);}
+  .logo em{color:var(--y);font-style:normal;}
+  .doc-tag{background:var(--y);color:var(--k);font-size:11px;font-weight:700;padding:4px 14px;letter-spacing:1px;}
+  .hero{background:var(--k);padding:56px 40px 52px;border-bottom:6px solid var(--y);}
+  .hero-eyebrow{font-size:10px;font-weight:700;letter-spacing:3px;color:#666;margin-bottom:16px;text-transform:uppercase;}
+  .hero-title{font-family:'Outfit',sans-serif;font-weight:900;font-size:clamp(30px,5vw,54px);line-height:1.05;color:var(--w);margin-bottom:12px;}
+  .hero-title span{color:var(--y);}
+  .hero-sub{font-size:13px;color:#777;margin-bottom:28px;}
+  .hero-stats{display:flex;flex-wrap:wrap;gap:0;border:1px solid #222;}
+  .hs{flex:1;min-width:120px;padding:18px 22px;border-right:1px solid #222;}
+  .hs:last-child{border-right:none;}
+  .hs label{font-size:9px;font-weight:700;letter-spacing:2px;color:#666;display:block;margin-bottom:6px;text-transform:uppercase;}
+  .hs strong{font-family:'Outfit',sans-serif;font-weight:900;font-size:26px;color:var(--w);display:block;line-height:1;}
+  .hs small{font-size:10px;color:#666;margin-top:4px;display:block;}
+  .container{max-width:1100px;margin:0 auto;padding:40px 20px;}
+  .section{background:var(--w);margin-bottom:24px;overflow:hidden;}
+  .sec-hd{background:var(--k);padding:14px 28px;display:flex;align-items:center;gap:12px;}
+  .sec-n{background:var(--y);color:var(--k);font-family:'Outfit',sans-serif;font-weight:900;font-size:11px;padding:3px 9px;letter-spacing:1px;}
+  .sec-t{font-family:'Outfit',sans-serif;font-weight:700;font-size:15px;letter-spacing:2px;color:var(--w);}
+  .sec-body{padding:28px;}
+  .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:var(--g5);}
+  .kpi{background:var(--w);padding:22px 20px 26px;border-top:4px solid var(--y);}
+  .kpi.green{border-top-color:var(--green);}
+  .kpi.blue{border-top-color:var(--blue);}
+  .kpi.red{border-top-color:var(--red);}
+  .kpi-num{font-family:'Outfit',sans-serif;font-weight:900;font-size:42px;line-height:1;color:var(--k);}
+  .kpi-unit{font-size:14px;color:var(--g4);font-weight:400;}
+  .kpi-label{font-size:12px;color:var(--g3);margin-top:6px;}
+  .kpi-note{font-size:10px;color:var(--g4);margin-top:4px;}
+  .chart-wrap{margin-top:4px;}
+  .bar-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+  .bar-label{font-size:12px;color:var(--g2);min-width:150px;text-align:right;flex-shrink:0;}
+  .bar-track{flex:1;background:var(--g6);height:28px;position:relative;overflow:hidden;}
+  .bar-fill{height:100%;background:var(--k);display:flex;align-items:center;padding-left:10px;}
+  .bar-fill.y{background:var(--y);}
+  .bar-fill.blue{background:var(--blue);}
+  .bar-fill.green{background:var(--green);}
+  .bar-val{font-family:'Outfit',sans-serif;font-weight:700;font-size:12px;color:var(--w);white-space:nowrap;}
+  .bar-val.dark{color:var(--k);}
+  .duo-stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--g5);}
+  .duo-item{background:var(--w);padding:22px 24px;}
+  .duo-big{font-family:'Outfit',sans-serif;font-weight:900;font-size:48px;color:var(--k);line-height:1;}
+  .duo-big.hi{color:var(--green);}
+  .duo-big.lo{color:var(--red);}
+  .duo-label{font-size:12px;color:var(--g3);margin-top:6px;}
+  .duo-sub{font-size:11px;color:var(--g4);margin-top:2px;}
+  .hour-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:1px;background:var(--g5);}
+  .hour-item{background:var(--w);padding:14px 8px 16px;text-align:center;}
+  .hour-t{font-family:'Outfit',sans-serif;font-weight:700;font-size:12px;color:var(--k);margin-bottom:8px;}
+  .hour-bar-wrap{height:60px;display:flex;align-items:flex-end;justify-content:center;}
+  .hour-bar{width:26px;background:var(--k);min-height:4px;}
+  .hour-bar.peak{background:var(--y);}
+  .hour-n{font-family:'Outfit',sans-serif;font-weight:700;font-size:15px;color:var(--k);margin-top:6px;}
+  .info-table{width:100%;border-collapse:collapse;}
+  .info-table td{padding:10px 14px;font-size:12px;color:var(--g2);border-bottom:1px solid var(--g6);vertical-align:top;}
+  .info-table td:first-child{font-weight:700;color:var(--k);white-space:nowrap;width:28%;background:var(--g7);}
+  .info-table tr:last-child td{border-bottom:none;}
+  .cmp{width:100%;border-collapse:collapse;font-size:12px;}
+  .cmp th{background:var(--k);color:var(--w);font-weight:700;padding:9px 10px;text-align:left;font-size:11px;white-space:nowrap;}
+  .cmp th.hl{background:var(--y);color:var(--k);}
+  .cmp td{padding:9px 10px;border-bottom:1px solid var(--g6);color:var(--g2);}
+  .cmp td:first-child{font-weight:700;color:var(--k);background:var(--g7);white-space:nowrap;}
+  .cmp td.hl{background:#fffdf0;font-weight:700;color:var(--k);}
+  .cmp tr:last-child td{border-bottom:none;}
+  .insight-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;}
+  .insight{border-left:4px solid var(--y);padding:14px 16px;background:var(--g7);}
+  .insight.action{border-left-color:var(--blue);}
+  .insight-t{font-weight:700;font-size:13px;color:var(--k);margin-bottom:6px;}
+  .insight-body{font-size:12px;color:var(--g3);line-height:1.7;}
+  .insight-body b{color:var(--k);}
+  .footer{background:var(--k);padding:20px 40px;display:flex;justify-content:space-between;align-items:center;margin-top:40px;}
+  .footer-l{font-family:'Outfit',sans-serif;font-weight:900;font-size:11px;letter-spacing:3px;color:var(--y);}
+  .footer-r{font-size:11px;color:#555;text-align:right;line-height:1.7;}
+  .sublabel{font-size:10px;font-weight:700;letter-spacing:2px;color:var(--g4);margin:20px 0 12px;text-transform:uppercase;}
+  .divider{height:1px;background:var(--g5);margin:20px 0;}
+  .highlight-strip{background:var(--y);padding:12px 16px;font-size:13px;font-weight:700;color:var(--k);margin-bottom:20px;}
+  .note{background:#fffdf0;border:1px dashed var(--g4);padding:12px 16px;font-size:12px;color:var(--g3);margin-top:14px;}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logo">ALP<em> ·</em></div>
+  <div class="doc-tag">2026 104 職涯博覽會 · 結案報告</div>
+</div>
+
+<div class="hero">
+  <div class="hero-eyebrow">Post-Event Report · Ally Logistic Property 永聯物流開發</div>
+  <div class="hero-title">2026 <span>104 職涯博覽會</span><br>結案報告</div>
+  <div class="hero-sub">活動日期：2026/07/04（六）· 台北世貿一館 B 區 · 攤位 246・247</div>
+  <div class="hero-stats">
+    <div class="hs"><label>問卷回收</label><strong>238</strong><small>7/4 當日有效回收</small></div>
+    <div class="hs"><label>活動時間</label><strong>7.5H</strong><small>09:30 – 17:00</small></div>
+    <div class="hs"><label>出席人員</label><strong>19</strong><small>跨 6 部門</small></div>
+    <div class="hs"><label>未來活動意願</label><strong>85%</strong><small>202 份有意願</small></div>
+    <div class="hs"><label>填前未聽過</label><strong>58%</strong><small>品牌曝光機會</small></div>
+    <div class="hs"><label>即戰力名單</label><strong>171</strong><small>在職／待業留 email</small></div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- 01 -->
+  <div class="section">
+    <div class="sec-hd"><div class="sec-n">01</div><div class="sec-t">活動概覽 · Event Overview</div></div>
+    <div class="sec-body">
+      <table class="info-table">
+        <tr><td>活動名稱</td><td>2026 104 職涯博覽會（就業媒合博覽會）</td></tr>
+        <tr><td>日期</td><td>2026 年 7 月 4 日（六）· 前一天 7/3 下午進場場佈</td></tr>
+        <tr><td>時間</td><td>09:30 – 17:00（HR 08:30–09:00 報到）</td></tr>
+        <tr><td>地點</td><td>台北世貿一館 B 區 · 攤位 246・247（世貿一樓大門入口側）· 標準攤位 3m × 3m</td></tr>
+        <tr><td>出席人員</td><td>HR（Jeff、Tina、Winny、Daniel、Lewis、Jenny）、ACS-HR（Daphne、Michelle、Ivy、Amber、Gill、Audrey）、IT（Ajay、Sandy）、BM（Nadia）、PD（Jason、Charlies）、TEL（Ethan）— 共 19 人 · 跨 6 部門</td></tr>
+        <tr><td>徵才職位</td><td>正職多職（業務開發、自動化/電控、營建/機電/建築、財會、人資等）· IT 實習與軟體開發 · 品牌行銷；現場主打 IT/軟體、自動化/物流科技、業務開發</td></tr>
+        <tr><td>活動特色</td><td>扭蛋抽獎（大獎 保溫杯 ×3、ALP 筆記本 ×15、普獎 帆布袋 ×200）、問卷＋社群擇一關注機制、清明上河圖版子與 ALP 大字版拍照打卡</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- 02 -->
+  <div class="section">
+    <div class="sec-hd"><div class="sec-n">02</div><div class="sec-t">核心數據 · Key Metrics</div></div>
+    <div class="sec-body">
+      <div class="kpi-grid">
+        <div class="kpi"><div class="kpi-num">238<span class="kpi-unit"> 份</span></div><div class="kpi-label">問卷有效回收數</div><div class="kpi-note">四場中規模最大</div></div>
+        <div class="kpi green"><div class="kpi-num">85<span class="kpi-unit"> %</span></div><div class="kpi-label">有意願參加未來活動</div><div class="kpi-note">202 / 238 份</div></div>
+        <div class="kpi red"><div class="kpi-num">58<span class="kpi-unit"> %</span></div><div class="kpi-label">填前未聽過 ALP</div><div class="kpi-note">138 / 238 份 · 品牌曝光機會</div></div>
+        <div class="kpi green"><div class="kpi-num">71<span class="kpi-unit"> %</span></div><div class="kpi-label">可立即求職者</div><div class="kpi-note">在職 37% ＋ 待業 34%</div></div>
+        <div class="kpi blue"><div class="kpi-num">171<span class="kpi-unit"> 位</span></div><div class="kpi-label">在職／待業且留 email</div><div class="kpi-note">即戰力追蹤名單</div></div>
+        <div class="kpi blue"><div class="kpi-num">100<span class="kpi-unit"> 位</span></div><div class="kpi-label">對 IT／物流科技有興趣的在職／待業者</div><div class="kpi-note">優先分流用人主管</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 03 -->
+  <div class="section">
+    <div class="sec-hd"><div class="sec-n">03</div><div class="sec-t">填卷者背景分析 · Respondent Profile</div></div>
+    <div class="sec-body">
+      <div class="sublabel">▎ 職涯狀態（n=238）</div>
+      <div class="chart-wrap">
+        <div class="bar-row"><div class="bar-label">在職中</div><div class="bar-track"><div class="bar-fill y" style="width:100%"><span class="bar-val dark">89 人 · 37%</span></div></div></div>
+        <div class="bar-row"><div class="bar-label">待業中</div><div class="bar-track"><div class="bar-fill" style="width:92%"><span class="bar-val">82 人 · 34%</span></div></div></div>
+        <div class="bar-row"><div class="bar-label">應屆畢業生</div><div class="bar-track"><div class="bar-fill" style="width:49%"><span class="bar-val">44 人 · 18%</span></div></div></div>
+        <div class="bar-row"><div class="bar-label">學生 / 找實習</div><div class="bar-track"><div class="bar-fill" style="width:20%"><span class="bar-val">18 人 · 8%</span></div></div></div>
+      </div>
+      <div class="sublabel">▎ 總工作年資（176 位有填 · 具工作經驗者）</div>
+      <div class="chart-wrap">
+        <div class="bar-row"><div class="bar-label">5–10 年</div><div class="bar-track"><div class="bar-fill blue" style="width:100%"><span class="bar-val">51 人</span></div></div></div>
+        <div class="bar-row"><div class="bar-label">1–3 年</div><div class="bar-track"><div class="bar-fill blue" style="width:98%"><span class="bar-val">50 人</span></div></div></div>
+        <div class="bar-row"><div class="bar-label">3–5 年</div><div class="bar-track"><div class="bar-fill blue" style="width:49%"><span class="bar-val">25 人</span></div></div></div>
+        <div class="bar-row"><div class="bar-label">10 年以上</div><div class="bar-track"><div class="bar-fill blue" style="width:49%"><span class="bar-val">25 人</span></div></div></div>
+        <div class="bar-row"><div class="bar-label">1 年以下</div><div class="bar-track"><div class="bar-fill blue" style="width:27%"><span class="bar-val">14 人</span></div></div></div>
+        <div class="bar-row"><div class="bar-label">尚無工作經驗</div><div class="bar-track"><div class="bar-fill blue" style="width:22%"><span class="bar-val">11 人</span></div></div></div>
+      </div>
+      <div class="highlight-strip">⚡ 約 71% 為可立即求職者（在職＋待業），且具工作經驗者以 1–10 年為主體——104 場吸引到的是四場中最偏「即戰力社會人士」的族群。</div>
+      <div class="insight-body" style="font-size:12px;color:var(--g3)">國籍分布：以台灣籍為主（約九成），另有少數外籍人選（印度、印尼、馬來西亞、香港、菲律賓、土耳其等）。此題為自由填答、格式較不一致，建議下次改為選單。</div>
+    </div>
+  </div>
+
+  <!-- 04 -->
+  <div class="section">
+    <div class="sec-hd"><div class="sec-n">04</div><div class="sec-t">品牌認知 · Brand Awareness</div></div>
+    <div class="sec-body">
+      <div class="duo-stats">
+        <div class="duo-item"><div class="duo-big lo">58%</div><div class="duo-label">填卷前從未聽過 ALP</div><div class="duo-sub">138 / 238 份 · 品牌曝光機會大</div></div>
+        <div class="duo-item"><div class="duo-big">42%</div><div class="duo-label">填卷前已知道 ALP</div><div class="duo-sub">100 / 238 份</div></div>
+      </div>
+      <div class="sublabel">▎ 得知 ALP 的渠道（複選 · 100 位填寫）</div>
+      <div class="chart-wrap">
+        <div class="bar-row"><div class="bar-label">求職網站（104 等）</div><div class="bar-track"><div class="bar-fill" style="width:100%"><span class="bar-val">41 人</span></div></div></div>
+        <div class="bar-row"><div class="bar-label">實體徵才活動</div><div class="bar-track"><div class="bar-fill" style="width:90%"><span class="bar-val">37 人</span></div></div></div>
+        <div class="bar-row"><div class="bar-label">官方網站</div><div class="bar-track"><div class="bar-fill" style="width:44%"><span class="bar-val">18 人</span></div></div></div>
+        <div class="bar-row"><div class="bar-label">社群媒體</div><div class="bar-track"><div class="bar-fill" style="width:32%"><span class="bar-val">13 人</span></div></div></div>
+        <div class="bar-row"><div class="bar-label">親朋好友介紹</div><div class="bar-track"><div class="bar-fill" style="width:22%"><span class="bar-val">9 人</span></div></div></div>
+        <div class="bar-row"><div class="bar-label">新聞 / 媒體</div><div class="bar-track"><div class="bar-fill" style="width:22%"><span class="bar-val">9 人</span></div></div></div>
+      </div>
+      <div class="note">💡 58% 為首次接觸 ALP（較去年 44% 更高，因本場規模最大、觸及更多新受眾）。「得知渠道」僅 100 人填寫，建議下次設為必填以完整掌握導流來源。</div>
+    </div>
+  </div>
+
+  <!-- 05 -->
+  <div class="section">
+    <div class="sec-hd"><div class="sec-n">05</div><div class="sec-t">興趣領域分析 · Areas of Interest</div></div>
+    <div class="sec-body">
+      <div class="sublabel">▎ 填卷者最感興趣的工作領域（複選 · n=238）</div>
+      <div class="chart-wrap">
+        <div class="bar-row"><div class="bar-label">資訊科技</div><div class="bar-track"><div class="bar-fill y" style="width:100%"><span class="bar-val dark">103 人</span></div></div></div>
+        <div class="bar-row"><div class="bar-label">物流科技</div><div class="bar-track"><div class="bar-fill y" style="width:84%"><span class="bar-val dark">87 人</span></div></div></div>
+        <div class="bar-row"><div class="bar-label">商業發展</div><div class="bar-track"><div class="bar-fill" style="width:68%"><span class="bar-val">70 人</span></div></div></div>
+        <div class="bar-row"><div class="bar-label">物流營運</div><div class="bar-track"><div class="bar-fill" style="width:54%"><span class="bar-val">56 人</span></div></div></div>
+        <div class="bar-row"><div class="bar-label">品牌行銷</div><div class="bar-track"><div class="bar-fill" style="width:52%"><span class="bar-val">54 人</span></div></div></div>
+        <div class="bar-row"><div class="bar-label">行政資源</div><div class="bar-track"><div class="bar-fill" style="width:49%"><span class="bar-val">50 人</span></div></div></div>
+        <div class="bar-row"><div class="bar-label">人力資源</div><div class="bar-track"><div class="bar-fill" style="width:27%"><span class="bar-val">28 人</span></div></div></div>
+        <div class="bar-row"><div class="bar-label">建築工程</div><div class="bar-track"><div class="bar-fill" style="width:22%"><span class="bar-val">23 人</span></div></div></div>
+        <div class="bar-row"><div class="bar-label">地產開發</div><div class="bar-track"><div class="bar-fill" style="width:19%"><span class="bar-val">20 人</span></div></div></div>
+        <div class="bar-row"><div class="bar-label">財務會計</div><div class="bar-track"><div class="bar-fill" style="width:17%"><span class="bar-val">18 人</span></div></div></div>
+      </div>
+      <div class="highlight-strip">🎯 資訊科技（103）與物流科技（87）穩居前二，與 ALP 的 IT／軟體、自動化／物流科技職缺高度吻合；去年同樣是資訊（118）＋物流科技（103）居冠，需求結構一致。</div>
+    </div>
+  </div>
+
+  <!-- 06 -->
+  <div class="section">
+    <div class="sec-hd"><div class="sec-n">06</div><div class="sec-t">填卷時段分析 · Submission Timeline</div></div>
+    <div class="sec-body">
+      <div class="sublabel">▎ 各時段問卷回收數（n=238）</div>
+      <div class="hour-grid">
+        <div class="hour-item"><div class="hour-t">09:30</div><div class="hour-bar-wrap"><div class="hour-bar" style="height:4px"></div></div><div class="hour-n">4</div></div>
+        <div class="hour-item"><div class="hour-t">10:00</div><div class="hour-bar-wrap"><div class="hour-bar" style="height:37px"></div></div><div class="hour-n">41</div></div>
+        <div class="hour-item"><div class="hour-t">11:00</div><div class="hour-bar-wrap"><div class="hour-bar" style="height:45px"></div></div><div class="hour-n">50</div></div>
+        <div class="hour-item"><div class="hour-t">12:00</div><div class="hour-bar-wrap"><div class="hour-bar peak" style="height:60px"></div></div><div class="hour-n">67 🔥</div></div>
+        <div class="hour-item"><div class="hour-t">13:00</div><div class="hour-bar-wrap"><div class="hour-bar" style="height:16px"></div></div><div class="hour-n">18</div></div>
+        <div class="hour-item"><div class="hour-t">14:00</div><div class="hour-bar-wrap"><div class="hour-bar" style="height:14px"></div></div><div class="hour-n">16</div></div>
+        <div class="hour-item"><div class="hour-t">15:00</div><div class="hour-bar-wrap"><div class="hour-bar" style="height:21px"></div></div><div class="hour-n">23</div></div>
+        <div class="hour-item"><div class="hour-t">16:00+</div><div class="hour-bar-wrap"><div class="hour-bar" style="height:16px"></div></div><div class="hour-n">19</div></div>
+      </div>
+      <div class="note">⏰ 人流集中於上午至中午：10:00–12:00 合計 158 份（約 66%），12:00 為單時段最高（67 份）。與台科大（14:00 高峰）、僑生（11:00 高峰）皆不同，建議 104 場核心人力前移至上午至午後。</div>
+    </div>
+  </div>
+
+  <!-- 07 -->
+  <div class="section">
+    <div class="sec-hd"><div class="sec-n">07</div><div class="sec-t">未來活動意願 · Future Engagement</div></div>
+    <div class="sec-body">
+      <div class="duo-stats">
+        <div class="duo-item"><div class="duo-big hi">85%</div><div class="duo-label">有意願參加未來 ALP 主辦活動</div><div class="duo-sub">202 / 238 份</div></div>
+        <div class="duo-item"><div class="duo-big">15%</div><div class="duo-label">無意願參加</div><div class="duo-sub">36 / 238 份</div></div>
+      </div>
+      <div class="note">即使 58% 為首次接觸，未聽過 ALP 的 138 人中仍有 109 人（79%）願意參加未來活動——首次接觸族群同樣溫熱，值得後續 nurture。</div>
+    </div>
+  </div>
+
+  <!-- 08 -->
+  <div class="section">
+    <div class="sec-hd"><div class="sec-n">08</div><div class="sec-t">四場活動對比 · Cross-Event Comparison</div></div>
+    <div class="sec-body">
+      <div class="highlight-strip">📊 四場定位互補：去年（2025）為基準、台科大偏理工科技、僑生偏商管與國際、104 場則是規模最大、最偏即戰力社會人士。</div>
+      <div style="overflow-x:auto;">
+      <table class="cmp">
+        <thead><tr>
+          <th>指標</th>
+          <th>去年 2025（6/28）</th>
+          <th>台科大（3/27）</th>
+          <th>僑生（4/11）</th>
+          <th class="hl">104 職博（7/4）</th>
+        </tr></thead>
+        <tbody>
+          <tr><td>有效問卷數</td><td>243 份</td><td>82 份</td><td>75 份</td><td class="hl">238 份（最大）</td></tr>
+          <tr><td>未來活動意願</td><td>—（未設題）</td><td>84%</td><td>91%</td><td class="hl">85%</td></tr>
+          <tr><td>填前未聽過 ALP</td><td>44%（107/243）</td><td>62%</td><td>72%</td><td class="hl">58%</td></tr>
+          <tr><td>最高興趣領域</td><td>資訊科技（118）</td><td>物流科技（45）</td><td>商業發展（34）</td><td class="hl">資訊科技（103）</td></tr>
+          <tr><td>在職中比例</td><td>約 51%（124）</td><td>2%</td><td>21%</td><td class="hl">37%</td></tr>
+          <tr><td>應屆畢業比例</td><td>約 21%（52）</td><td>24%</td><td>41%</td><td class="hl">18%</td></tr>
+          <tr><td>學生／找實習</td><td>少數</td><td>67%（最高）</td><td>31%</td><td class="hl">8%</td></tr>
+          <tr><td>填卷高峰時段</td><td>—（未記錄）</td><td>14:00</td><td>11:00</td><td class="hl">12:00</td></tr>
+          <tr><td>國籍多元性</td><td>以台灣為主</td><td>以台灣為主</td><td>10+ 國籍</td><td class="hl">台灣為主＋少數外籍</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="note">說明：去年（2025/6/28）問卷未設「未來活動意願」「得知渠道」「填卷時段」等題，故以「—」表示；興趣與職涯狀態欄位可比。各場基準與對象不同，數字宜作趨勢參考而非嚴格橫比。</div>
+    </div>
+  </div>
+
+  <!-- 09 -->
+  <div class="section">
+    <div class="sec-hd"><div class="sec-n">09</div><div class="sec-t">洞察與建議 · Insights &amp; Recommendations</div></div>
+    <div class="sec-body">
+      <div class="sublabel">▎ 關鍵洞察</div>
+      <div class="insight-grid">
+        <div class="insight"><div class="insight-t">🎯 IT 與物流科技需求最旺</div><div class="insight-body">資訊科技（103）＋物流科技（87）連兩年蟬聯興趣前二（去年資訊 118／物流 103），與 <b>ALP IT／軟體、自動化職缺</b>高度對應，應優先追蹤。</div></div>
+        <div class="insight"><div class="insight-t">💼 104 場吸到最多即戰力</div><div class="insight-body">在職 37%＋待業 34% ＝ <b>71% 可立即求職</b>，規模 238 為四場最大；<b>171 位</b>在職／待業留下 email，為最紮實的即戰力名單。</div></div>
+        <div class="insight"><div class="insight-t">📣 品牌仍有大幅空間</div><div class="insight-body">58% 首次接觸 ALP（較去年 44% 更高，因觸及更多新受眾）；社群媒體占得知渠道比例偏低，數位曝光可再加強。</div></div>
+        <div class="insight"><div class="insight-t">🌏 三場人才池互補</div><div class="insight-body">台科大（理工科技）、僑生（商管＋國際）、104（綜合即戰力）覆蓋不同族群，構成完整的年度校招／社招管道組合。</div></div>
+      </div>
+      <div class="sublabel" style="margin-top:24px;">▎ 後續行動建議</div>
+      <div class="insight-grid">
+        <div class="insight action"><div class="insight-t">📧 一週內聯繫即戰力名單</div><div class="insight-body">優先聯繫 <b>171 位在職／待業</b>與 <b>47 位</b>留補充/履歷者，尤其 100 位對 IT／物流科技有興趣者，交用人主管跟進。</div></div>
+        <div class="insight action"><div class="insight-t">📱 強化數位曝光與 nurture</div><div class="insight-body">針對 202 位願意參加者做 EDM／社群長期經營；加強 104、LinkedIn、IG 職缺曝光，經營雇主品牌。</div></div>
+        <div class="insight action"><div class="insight-t">🗂 問卷匯入人才庫</div><div class="insight-body">238 份資料匯入 ATS／人才資料庫，依<b>興趣領域與年資</b>打標籤，建立長期追蹤。</div></div>
+        <div class="insight action"><div class="insight-t">📋 下次表單優化</div><div class="insight-body">國籍改為<b>選單</b>、「得知渠道」設為<b>必填</b>、新增<b>年齡</b>題，以利與 104 大會人才輪廓對比。</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 10 -->
+  <div class="section">
+    <div class="sec-hd"><div class="sec-n">10</div><div class="sec-t">社群媒體成效 · Social Media Impact</div></div>
+    <div class="sec-body">
+      <div class="note">📊 統計區間：2026/06/__ – 2026/07/__（活動前後觀察期）— 以下數字待補，請提供 7/4 前後 LinkedIn／FB 追蹤數據後填入。</div>
+      <div class="sublabel">▎ LinkedIn</div>
+      <div class="kpi-grid">
+        <div class="kpi blue"><div class="kpi-num">—</div><div class="kpi-label">區間新增追蹤（Organic）</div><div class="kpi-note">待填</div></div>
+        <div class="kpi blue"><div class="kpi-num">—</div><div class="kpi-label">7/4 當日新增</div><div class="kpi-note">待填</div></div>
+        <div class="kpi blue"><div class="kpi-num">—</div><div class="kpi-label">較前日成長幅度</div><div class="kpi-note">待填</div></div>
+      </div>
+      <div class="sublabel" style="margin-top:20px;">▎ Facebook</div>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="kpi-num">—</div><div class="kpi-label">區間新增追蹤（Follows）</div><div class="kpi-note">待填</div></div>
+        <div class="kpi"><div class="kpi-num">—</div><div class="kpi-label">Net Follows（扣除取消）</div><div class="kpi-note">待填</div></div>
+        <div class="kpi"><div class="kpi-num">—</div><div class="kpi-label">Lifetime 總追蹤數</div><div class="kpi-note">待填</div></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <div class="footer-l">ALP · CHANGE FOR BETTER</div>
+  <div class="footer-r">HR Team · 2026/07/04 · 104 職涯博覽會結案報告<br>www.alp.global · 統編 54642712</div>
+</div>
+
+</body>
+</html>
